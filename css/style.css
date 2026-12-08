@@ -1,0 +1,57 @@
+/* VOICE everyday learning  IDEA 老廚房裡的產品解剖展館  PICTURE 滿版 3D 展館與可拆解的大電鍋
+   COLOUR 深瓶綠、白、琺瑯紅，蛋黃色點綴  TYPE Huninn + Noto Sans TC  LAYOUT 桌機左展館右說明；手機上展館下說明 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2424);--ink:light-dark(#10302f,#eaf5f1);--sub:light-dark(#43605d,#a9c7c0);--tint:light-dark(#e6f2ee,#173a39);--line:light-dark(#bcd2cb,#2f5653);--deep:#0f4a4a;--red:#c92f24;--yel:#ffc531}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;display:grid;grid-template:minmax(0,1fr) minmax(0,47%)/minmax(0,1fr)}
+body.min{grid-template-rows:minmax(0,1fr) auto}body.min #tabs,body.min #body{display:none}
+h1,h2,h3,button{font-family:Huninn,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+button{font-size:17px;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#stage{position:relative;overflow:hidden;background:#123c3d}#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;display:block}
+h1{position:absolute;left:16px;top:10px;margin:0;color:#fff;font-size:24px;font-weight:400;line-height:1.2;pointer-events:none;text-shadow:0 1px 6px #0008;z-index:2}
+#tools{position:absolute;right:10px;top:8px;display:grid;gap:6px;z-index:3}#tools button{min-height:44px;min-width:60px;padding:0 10px;border:0;border-radius:10px;background:#0f4a4ae6;color:#fff;font-size:16px}#tools button[aria-pressed=true]{background:var(--yel);color:#2a1d00}#tools #bAll{background:var(--red)}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}.tag{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:8px;background:#fffffff0;color:#10302f;font-size:15px;line-height:1.3;padding:5px 9px;white-space:nowrap}.tag.sel{background:var(--yel)}
+#toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 28px);background:#10302ff2;color:#fff;border-radius:12px;padding:9px 16px;opacity:0;transition:.25s;pointer-events:none;z-index:6;font-size:17px}#toast.on{opacity:1;transform:translate(-50%,0)}
+#dlg{position:absolute;left:12px;bottom:12px;width:min(440px,calc(100% - 24px));background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 16px;z-index:5;max-height:calc(100% - 24px);overflow:auto}#dlg h3{margin:0 44px 4px 0;font-size:19px;font-weight:400;color:light-dark(#b3261c,#ffb3a8)}#dlg p{margin:0 0 8px}#dlg div{display:flex;flex-wrap:wrap;gap:6px}#dlg div button{min-height:44px;border:0;background:var(--tint);border-radius:10px;padding:4px 14px;text-align:left}#dlg .x{position:absolute;right:8px;top:8px;min-width:44px;height:40px;border:0;background:none;font-size:16px}
+#huntbar{position:absolute;left:50%;top:52px;transform:translateX(-50%);background:var(--yel);color:#2a1d00;border-radius:12px;padding:6px 8px 6px 16px;display:flex;gap:10px;align-items:center;z-index:4;width:max-content;max-width:calc(100% - 170px);font-size:17px}#huntbar button{min-height:40px;border:0;border-radius:8px;background:#fff8;flex:none}
+#load{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;background:#123c3d;z-index:9;font-size:20px}
+#panel{display:flex;flex-direction:column;background:var(--bg);min-height:0;border-top:4px solid var(--red)}
+#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--deep);flex:none}#tabs button{min-height:48px;border:0;background:none;color:#fff;font-size:18px}#tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+#grip{flex:none;border:0;background:var(--tint);min-height:44px;font-size:15px}
+#body{overflow-y:auto;flex:1;padding:14px 16px 28px;-webkit-overflow-scrolling:touch}
+h2{font-weight:400;font-size:22px;line-height:1.3;margin:20px 0 6px}#body>h2:first-child,.info h2{margin-top:0}.big{font-size:28px}p{margin:0 0 10px}.mat{color:var(--sub);font-size:16px}
+.btn{min-height:48px;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:4px 12px}.btn:active{transform:translateY(2px)}.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn:disabled{opacity:.6}.wide{width:100%;margin:8px 0}.row{display:flex;gap:8px;align-items:center}.row .btn{flex:1}.lnk{border:0;background:none;text-decoration:underline;min-height:44px;padding:0 8px 0 0}
+.f{display:block;margin:10px 0;color:var(--sub);font-size:16px}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);display:block}
+.info{background:var(--tint);border-radius:14px;padding:14px 16px;margin:8px 0 12px}.info p:last-child{margin:0}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-bottom:14px}.plist button{min-height:46px;border:1px solid var(--line);background:none;border-radius:10px;padding:2px 6px;font-size:16px}.plist [aria-pressed=true]{background:var(--yel);color:#2a1d00;border-color:var(--yel)}
+.warn{font-size:15px;color:var(--sub)}
+.live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--deep);color:#fff;border-radius:14px;padding:8px 4px}.live div{text-align:center;padding:3px}.live small{display:block;font-size:14px;color:#bfe0d6;line-height:1.3}.live b{font:400 20px/1.3 Huninn,sans-serif;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.seg{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--line);border-radius:12px;overflow:hidden}.seg button{border:0;background:none;min-height:44px}.seg [aria-pressed=true]{background:var(--yel);color:#2a1d00}
+.stg{list-style:none;padding:0;margin:12px 0}.stg li{padding:8px 12px;border-radius:10px;margin-bottom:4px}.stg b{display:block}.stg span{font-size:17px}.stg .on{background:var(--yel);color:#2a1d00}
+svg.fig{width:100%;max-width:380px;display:block;margin:0 auto 8px}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:10px}td,th{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);font-weight:400;line-height:1.4}th{color:var(--sub)}ul{padding-left:1.2em;margin:0}
+.dots{display:flex;gap:4px;margin-bottom:8px}.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}.dots .d{background:var(--deep)}.dots .c{background:var(--red)}
+.opts{display:grid;gap:8px;margin:8px 0}.opts button{min-height:50px;text-align:left;border:2px solid var(--line);background:none;border-radius:12px;padding:6px 14px;color:var(--ink)}.opts .ok{background:#bfe8c9;border-color:#2f8a4d;color:#0d3018}.opts .no{background:#ffd0ca;border-color:#c92f24;color:#4a0d08}
+@media(max-width:899px){#tools{top:auto;bottom:8px;left:8px;right:8px;grid-template-columns:repeat(5,minmax(0,1fr))}#tools button{min-width:0;padding:0 2px}#toast,#dlg{bottom:62px}#dlg{max-height:calc(100% - 110px)}#huntbar{max-width:calc(100% - 20px)}}
+@media(min-width:900px){body{grid-template:minmax(0,1fr)/minmax(0,1fr) 410px}#panel{border-top:0}#grip{display:none}h1{font-size:34px;left:22px;top:16px}#tools{grid-auto-flow:column;top:16px;right:16px}#body{padding:20px 22px 32px}#huntbar{top:76px;max-width:90%}#dlg{left:22px;bottom:22px}}
+/* =====================================================================
+   RWD 與行動裝置最佳化
+   ===================================================================== */
+@supports(height:100dvh){html,body{height:100dvh}}
+h1{top:max(10px,env(safe-area-inset-top));left:max(16px,env(safe-area-inset-left))}
+#tools{top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
+#body{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+@media(max-width:899px){#tools{top:auto;bottom:max(8px,env(safe-area-inset-bottom))}}
+/* 手機橫式：改成左右並排，避免 3D 畫面被壓扁 */
+@media(max-width:899px) and (orientation:landscape) and (max-height:520px){
+  body{grid-template:minmax(0,1fr)/minmax(0,1fr) min(46vw,360px)}
+  #panel{border-top:0;border-left:4px solid var(--red)}
+  #grip{display:none}
+  h1{font-size:20px}
+  #tools{left:auto;right:8px;bottom:8px;grid-template-columns:repeat(5,auto)}
+  #tools button{min-height:40px;padding:0 8px;font-size:15px}
+  #toast,#dlg{bottom:58px}
+}
+
